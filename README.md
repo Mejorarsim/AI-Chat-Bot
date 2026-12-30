@@ -1,6 +1,6 @@
 # Intent Classification Chatbot
 
-A small rule and intent based chatbot. A feed forward neural network classifies each message into one of 11 intents, and the bot replies with a response chosen for that intent. It runs in the terminal or in a Tkinter desktop window.
+A small intent based chatbot. A feed forward neural network classifies each message into one of 11 intents, and the bot replies with a response chosen for that intent. It runs in the terminal or in a Tkinter desktop window.
 
 ![Chat window](ChatScreen.png)
 
@@ -57,7 +57,7 @@ The accuracy is measured on the training patterns. There is no separate test set
 | `intents.json` | Training patterns and responses |
 | `chatbot_model.h5` | The trained model |
 | `words.pkl`, `classes.pkl` | Vocabulary and intent labels |
-| `Chat_Bot Walkthrough.mp4` | A short demo video |
+| `Chat_Bot Walkthrough.mp4` | Walkthrough video |
 
 ## Run it
 
