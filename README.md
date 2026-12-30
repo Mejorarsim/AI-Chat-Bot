@@ -1,318 +1,83 @@
-# 🤖 AI Chatbot Project
+# Intent Classification Chatbot
 
-A fully functional AI chatbot built with neural networks and natural language processing. Features multiple interfaces, high accuracy, and professional-grade performance.
+A small rule and intent based chatbot. A feed forward neural network classifies each message into one of 11 intents, and the bot replies with a response chosen for that intent. It runs in the terminal or in a Tkinter desktop window.
 
-![Chatbot Demo](ChatScreen.png) ![Accuracy](Accuracystats.png)![Training Plots](trainingplots.png)![Terminal BOT](TestChat.png)
+![Chat window](ChatScreen.png)
 
-## ✨ Features
+## How it works
 
-- 🧠 **Neural Network Intelligence** - 98% accuracy intent classification
-- 💬 **Multiple Chat Interfaces** - Terminal, GUI, and testing modes
-- ⚡ **Lightning Fast** - Sub-second response times (0.048s average)
-- 🎯 **Smart Intent Recognition** - 11 different conversation categories
-- 🖥️ **Professional GUI** - Beautiful desktop application with Tkinter
-- 📊 **Performance Analytics** - Built-in testing and visualization
-- 🔧 **Easy to Customize** - Simple JSON-based training data
-- 🚀 **Production Ready** - Optimized for real-world deployment
+```
+User input -> text preprocessing -> neural network -> intent -> response
+```
 
-## 🏆 Performance Metrics
+1. **Preprocessing.** Tokenisation and lemmatisation with NLTK.
+2. **Features.** A bag of words vector over the training vocabulary.
+3. **Model.** A three layer network built with Keras.
+4. **Classification.** The predicted intent with a confidence score.
+5. **Response.** A random pick from the replies stored for that intent.
+
+### Model
+
+| Layer | Detail |
+| --- | --- |
+| Input | Bag of words vector, 112 features |
+| Hidden 1 | 128 units, ReLU, dropout 0.5 |
+| Hidden 2 | 64 units, ReLU, dropout 0.5 |
+| Output | 11 units, softmax |
+
+Trained with SGD (learning rate 0.01, Nesterov momentum 0.9) and categorical cross entropy.
+
+### Intents
+
+`greeting`, `goodbye`, `thanks`, `about`, `weather`, `time`, `help`, `joke`, `name`, `age`, `compliment`
+
+The patterns and responses for each intent are in `intents.json`. Edit that file and retrain to change what the bot understands.
+
+## Results
 
 | Metric | Value |
-|--------|-------|
-| **Training Accuracy** | 98.0% |
-| **Average Response Time** | 0.048 seconds |
-| **Vocabulary Size** | 112 unique words |
-| **Intent Categories** | 11 types |
-| **Training Samples** | 98 patterns |
-| **Model Loss** | 0.0791 |
+| --- | --- |
+| Training accuracy | 98.0% |
+| Training loss | 0.0791 |
+| Training patterns | 98 |
+| Vocabulary | 112 words |
+| Average response time | 0.048 seconds |
 
-## 🚀 Quick Start
+The accuracy is measured on the training patterns. There is no separate test set, so it shows the model has learned its 98 examples, not how well it generalises.
 
-### Prerequisites
+![Training accuracy](Accuracystats.png)
+![Training plots](trainingplots.png)
 
-- Python 3.8 or higher
-- Windows, macOS, or Linux
+## Files
 
-### Installation
+| File | Purpose |
+| --- | --- |
+| `complete_chatbot_spyder.py` | The chatbot: training, terminal chat, GUI and testing |
+| `install_dependencies.py` | Installs the required packages |
+| `intents.json` | Training patterns and responses |
+| `chatbot_model.h5` | The trained model |
+| `words.pkl`, `classes.pkl` | Vocabulary and intent labels |
+| `Chat_Bot Walkthrough.mp4` | A short demo video |
 
-1. **Clone or download the project files**
-2. **Install dependencies:**
-   ```bash
-   pip install tensorflow nltk matplotlib flask numpy
-   ```
-3. **Run the chatbot:**
-   ```bash
-   python universal_chatbot_fixed.py
-   ```
-
-### First Run
-
-The chatbot will automatically:
-- Download required NLTK data
-- Create training data (`intents.json`)
-- Train the neural network model
-- Save the trained model (`chatbot_model.h5`)
-- Launch the main menu
-
-## 🎮 Usage
-
-### Main Menu Options
-
-When you run the chatbot, you'll see this menu:
-
-```
-🤖 AI CHATBOT READY FOR USE!
-==================================================
-Available Interfaces:
-   1. 💬 Terminal Chat (Text-based)
-   2. 🖥️ GUI Chat (Desktop Window)
-   3. 🧪 Test Performance
-   4. 📈 Show Training Plots
-   5. ❌ Exit
-==================================================
-```
-
-### 1. 💬 Terminal Chat
-
-Text-based conversation in your console:
-
-```
-You: Hello!
-Bot: Hey! Nice to meet you!
-
-You: Tell me a joke
-Bot: Why don't scientists trust atoms? Because they make up everything!
-
-You: Thanks!
-Bot: You're welcome!
-```
-
-### 2. 🖥️ GUI Chat
-
-Beautiful desktop application with:
-- Clean, modern interface
-- Timestamped messages
-- Color-coded conversations
-- Scrollable chat history
-- Real-time typing indicators
-
-### 3. 🧪 Performance Testing
-
-Automated testing with 10 sample messages:
-- Response time analysis
-- Accuracy verification
-- Performance benchmarks
-
-### 4. 📈 Training Visualization
-
-Interactive plots showing:
-- Model accuracy over time
-- Training loss progression
-- Learning curve analysis
-
-## 🤖 Quick Testing
-
-For instant testing without the menu:
-
-```python
-# Test single messages
-quick_chat("Hello!")
-quick_chat("What's your name?")
-quick_chat("Tell me a joke")
-
-# Test multiple messages
-batch_test(["Hi", "Help", "Thanks", "Bye"])
-```
-
-## 🧠 How It Works
-
-### Architecture
-
-```
-User Input → Text Preprocessing → Neural Network → Intent Classification → Response Generation
-```
-
-1. **Input Processing**: Tokenization and lemmatization using NLTK
-2. **Feature Extraction**: Bag-of-words representation
-3. **Neural Network**: 3-layer deep learning model
-4. **Classification**: Intent prediction with confidence scoring
-5. **Response**: Random selection from appropriate responses
-
-### Neural Network Model
-
-```
-Input Layer:    112 features (vocabulary size)
-Hidden Layer 1: 128 neurons + Dropout (50%)
-Hidden Layer 2: 64 neurons + Dropout (50%)
-Output Layer:   11 neurons (intent categories)
-Optimizer:      SGD with momentum
-Loss Function:  Categorical Crossentropy
-```
-
-### Intent Categories
-
-The chatbot understands these conversation types:
-
-| Intent | Examples | Responses |
-|--------|----------|-----------|
-| **Greeting** | "Hi", "Hello", "Hey" | "Hello! How can I help you today?" |
-| **Goodbye** | "Bye", "See you later" | "Goodbye! Have a great day!" |
-| **Thanks** | "Thank you", "Thanks" | "You're welcome!" |
-| **About** | "What can you do?" | "I'm an AI assistant here to help!" |
-| **Help** | "Can you help me?" | "I'm here to help! What do you need?" |
-| **Joke** | "Tell me a joke" | "Why don't scientists trust atoms?..." |
-| **Name** | "What's your name?" | "You can call me ChatBot!" |
-| **Age** | "How old are you?" | "I'm timeless! I exist in the digital realm." |
-| **Weather** | "How's the weather?" | "I recommend checking a weather app!" |
-| **Time** | "What time is it?" | "Please check your device's clock!" |
-| **Compliment** | "You're awesome!" | "Thank you! That means a lot to me!" |
-
-## 📁 Project Structure
-
-```
-chatbot-project/
-├── 📄 universal_chatbot_fixed.py    # Main chatbot application
-├── 📄 intents.json                  # Training data (auto-generated)
-├── 📄 chatbot_model.h5              # Trained neural network
-├── 📄 words.pkl                     # Processed vocabulary
-├── 📄 classes.pkl                   # Intent categories
-├── 📄 README.md                     # This documentation
-└── 📊 training_plots.png            # Model performance graphs
-```
-
-### Modifying Responses
-
-Simply edit the responses in `intents.json` and retrain the model.
-
-### Changing Model Parameters
-
-In the `create_model()` function:
-```python
-# Increase model complexity
-model.add(Dense(256, activation='relu'))  # More neurons
-model.add(Dense(128, activation='relu'))  # Additional layer
-
-# Adjust training
-history = model.fit(..., epochs=300)      # More training
-```
-
-## 🌐 Deployment
-
-### Local Deployment
+## Run it
 
 ```bash
-# Run directly
-python universal_chatbot_fixed.py
-
-# Or with specific interface
-python -c "from universal_chatbot_fixed import terminal_chat; terminal_chat()"
+git clone https://github.com/Mejorarsim/AI-Chat-Bot.git
+cd AI-Chat-Bot
+pip install tensorflow nltk matplotlib numpy
+python complete_chatbot_spyder.py
 ```
 
-### Web Deployment
+The script opens a menu where you can chat in the terminal, open the GUI, run the test messages or view the training plots.
 
-The code includes Flask integration for web deployment:
+![Terminal chat](TestChat.png)
 
-```python
-# Enable web interface (if Flask is installed)
-# Uncomment web server code and run:
-python -c "from universal_chatbot_fixed import launch_web; launch_web()"
-```
+## Troubleshooting
 
-### Manual Testing
+- **NLTK data missing.** Run `nltk.download('punkt')` and `nltk.download('wordnet')` once.
+- **GUI does not open.** Check Tkinter with `python -c "import tkinter"`.
+- **Optimizer import error.** The script uses the legacy Keras SGD optimizer, which needs a TensorFlow version that still ships `tensorflow.keras.optimizers.legacy`.
 
-Test various conversation scenarios:
-- Greetings and farewells
-- Questions and requests
-- Jokes and casual conversation
-- Error handling with gibberish input
+## Author
 
-### Benchmark Results
-
-Average performance on standard hardware:
-- **Response Time**: 0.048 seconds
-- **Memory Usage**: ~100MB
-- **CPU Usage**: <5% during inference
-- **Accuracy**: 98.0% on test data
-
-## 🚨 Troubleshooting
-
-### Common Issues
-
-**1. Import Errors**
-```bash
-# Solution: Install missing packages
-pip install tensorflow nltk matplotlib
-```
-
-**2. NLTK Data Missing**
-```python
-# Solution: Download NLTK data
-import nltk
-nltk.download('punkt')
-nltk.download('wordnet')
-```
-
-**3. TensorFlow Optimizer Issues**
-```bash
-# Solution: Update TensorFlow
-pip install --upgrade tensorflow
-```
-
-**4. GUI Not Opening**
-```bash
-# Solution: Check Tkinter installation
-python -c "import tkinter; print('Tkinter works!')"
-```
-
-### Debug Mode
-
-Enable detailed logging:
-```python
-# Add at the top of the script
-import logging
-logging.basicConfig(level=logging.DEBUG)
-```
-
-### Development Setup
-
-```bash
-# Clone the project
-git clone <repository-url>
-cd chatbot-project
-
-# Create virtual environment
-python -m venv chatbot_env
-source chatbot_env/bin/activate  # Linux/Mac
-# or
-chatbot_env\Scripts\activate     # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run tests
-python -m pytest tests/
-```
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🎉 Success Story
-
-**Congratulations!** You've successfully built a professional-grade AI chatbot with:
-
-- ✅ **98% Accuracy** - Professional-level performance
-- ✅ **Sub-second Responses** - Lightning-fast interactions
-- ✅ **Multiple Interfaces** - Terminal, GUI, and testing
-- ✅ **Neural Network Intelligence** - Real AI capabilities
-- ✅ **Production Ready** - Suitable for real-world use
-
-This chatbot demonstrates advanced concepts in artificial intelligence, machine learning, and software engineering. You can proudly showcase this project in your portfolio!
-
----
-
-*Built with ❤️ using Python, TensorFlow, and open-source technologies*
-
-**Last Updated**: November 2025
-**Version**: 1.0.0
-**Status**: Production Ready ✅
+Simran Garg, [github.com/Mejorarsim](https://github.com/Mejorarsim)
